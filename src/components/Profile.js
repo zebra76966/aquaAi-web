@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import AccountDangerZone from "./auth/AccountDangerZone";
+import AccountTransfer from "./auth/AccountTransfer";
 import { AuthContext } from "./auth/authcontext";
 import { baseUrl } from "./auth/config";
 import { motion, AnimatePresence } from "framer-motion";
@@ -422,6 +423,8 @@ export default function Profile() {
               </motion.div>
             )}
           </AnimatePresence>
+
+          <AccountTransfer token={token} onSignedOut={handleLogout} />
 
           <AccountDangerZone token={token} userEmail={email} onLogout={handleLogout} />
         </main>
