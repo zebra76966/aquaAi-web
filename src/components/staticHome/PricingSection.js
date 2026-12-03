@@ -74,7 +74,7 @@ function PromoBanner({ usersPromo, breederPromo, onDismiss }) {
             <div className="pb-icon">
               <FiAlertCircle />
             </div>{" "}
-            <p className="pb-headline mb-0 pb-0">Early Adopter Pricing is Live!</p>
+            <p className="pb-headline mb-0 pb-0">Launch Pricing is Live!</p>
           </div>
           <p className="pb-body">
             {hasUserPromo && (
@@ -93,14 +93,24 @@ function PromoBanner({ usersPromo, breederPromo, onDismiss }) {
 
             {hasUserPromo && (
               <span className="d-block mt-2">
-                The first 1000 qualifying <strong>Subscribers</strong> (Premium and Pro) and the first 100 qualifying <strong>Breeders</strong> receive grandfathered promotional pricing.{" "}
+                The first 1,000 qualifying <strong>Premium and Pro</strong> subscribers pay <strong>£11.99/month</strong> (Premium) or <strong>£19.99/month</strong> (Pro) when they subscribe at
+                aquaai.uk.
               </span>
             )}
 
-            <span className="d-block mt-2 fw-bold fs-6 mt-2">This rate is locked in for the lifetime of your continuous subscription.</span>
+            {hasBreederPromo && (
+              <span className="d-block mt-2">
+                The first 100 <strong>Breeders</strong> get a <strong>60-day free trial</strong>, then the founding rate of <strong>£19.99/month</strong> or £189.99/year.
+              </span>
+            )}
+
+            <span className="d-block mt-2 fw-bold fs-6 mt-2">Keep your price for as long as your subscription continues. Cancel and re-subscribe within 30 days to keep it.</span>
           </p>
           <div className="pb-lock mt-3">
-            <FiLock /> Locked in for life
+            <FiLock /> Yours while you stay subscribed ·{" "}
+            <a href="/policies/aquaai_pricing_and_promotions.html" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
+              Terms
+            </a>
           </div>
         </div>
       </div>
@@ -190,7 +200,7 @@ function PlanCard({ plan, annual, highlight, popularLabel }) {
 
       {hasPromo && !isFree && (
         <p className="pricing-promo-note">
-          <FiLock size={13} /> Early adopter — {plan.promotion.slots_remaining} spots left. Locked in for life.
+          <FiLock size={13} /> Launch price — {plan.promotion.slots_remaining} spots left. Yours while you stay subscribed.
         </p>
       )}
 
@@ -239,35 +249,29 @@ function BreederPlan({ plans, annual }) {
   if (!plan) return null;
   return (
     <div className="pricing-single-wrap">
+      <div className="pricing-card pricing-card--highlight pricing-card--wide">
+        <PlanCard plan={plan} annual={annual} highlight popularLabel="Breeder Plan" />
+      </div>
       <p style={{ textAlign: "center", marginTop: 16 }}>
         <a href="/why-sell-with-us" style={{ color: "#00e5ff", fontWeight: 600, textDecoration: "none" }}>
           Why breeders sell with Aqua AI &rarr;
         </a>
       </p>
-
-      <div className="pricing-card pricing-card--highlight pricing-card--wide">
-        <PlanCard plan={plan} annual={annual} highlight popularLabel="Breeder Plan" />
-      </div>
     </div>
   );
 }
 
 function ConsultantPlan() {
   const navigate = useNavigate();
-  const features = ["Service listing", "Calendar management", "Booking management", "Client data access", "Analytics dashboard", "Trust intelligence", "10% commission on bookings"];
+  const features = ["Service listing", "Calendar management", "Booking management", "Client data access", "Analytics dashboard", "Trust intelligence", "No subscription: clients pay a 10% booking fee in the app"];
   return (
     <div className="pricing-single-wrap">
-      <p style={{ textAlign: "center", marginTop: 16 }}>
-        <a href="/why-partner-with-us" style={{ color: "#00e5ff", fontWeight: 600, textDecoration: "none" }}>
-          Why consultants partner with Aqua AI &rarr;
-        </a>
-      </p>
       <div className="pricing-card pricing-card--highlight pricing-card--wide">
         <div className="pricing-popular">Consultant Plan</div>
         <h3 className="pricing-plan-name">Aquatic Professionals</h3>
         <div className="pricing-price">
           <span className="pricing-promo">£0</span>
-          <span className="pricing-period fw-bold "> + 10% commission</span>
+          <span className="pricing-period fw-bold "> subscription</span>
         </div>
         <ul className="pricing-features">
           {features.map((f) => (
@@ -286,6 +290,11 @@ function ConsultantPlan() {
           Apply as Consultant
         </button>
       </div>
+      <p style={{ textAlign: "center", marginTop: 16 }}>
+        <a href="/why-partner-with-us" style={{ color: "#00e5ff", fontWeight: 600, textDecoration: "none" }}>
+          Why consultants partner with Aqua AI &rarr;
+        </a>
+      </p>
     </div>
   );
 }

@@ -149,7 +149,7 @@ const PlanCard = ({ plan, billing, selected, onSelect }) => {
           <FaBolt size={10} /> Save £{plan.yearly.savings.toFixed(2)} ({plan.yearly.savings_percent}% off)
         </div>
       )}
-      {plan.isPromo && <div className="br-plan-promo-tag">🔒 Early adopter price — locked in for life</div>}
+      {plan.isPromo && <div className="br-plan-promo-tag">🔒 Founding rate — yours while you stay subscribed</div>}
 
       <div className="br-plan-features">
         {KEY_FEATURES.map((k) => {
@@ -879,8 +879,7 @@ export default function BreederApply() {
               </div>
               <h3 className="br-modal-title">Certificate not uploaded</h3>
               <p className="br-modal-body">
-                You will be restricted from offering delivery for livestock in the app until a valid certification has been uploaded and verified. You can upload your certificate now, or later from
-                your Profile.{" "}
+                You will be restricted from selling livestock in the app until a valid certification has been uploaded and verified. You can upload your certificate now, or later from your Profile.
               </p>
 
               <div className="br-modal-actions">

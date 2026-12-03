@@ -90,7 +90,7 @@ const PlanCard = ({ plan, billing, selected, onSelect }) => {
           <FaBolt size={10} /> Save £{plan.yearly.savings.toFixed(2)} ({plan.yearly.savings_percent}% off)
         </div>
       )}
-      {plan.isPromo && <div className="br-plan-promo-tag">🔒 Early adopter price — locked in for life</div>}
+      {plan.isPromo && <div className="br-plan-promo-tag">🔒 Founding rate — yours while you stay subscribed</div>}
 
       <div className="br-plan-features">
         {KEY_FEATURES.map((k) => {

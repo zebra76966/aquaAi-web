@@ -89,6 +89,12 @@ function BannerFish({ className, speed, phaseOffset }) {
 
 /* ── Promo Banner ─────────────────────────────────────── */
 function PromoBanner({ onDismiss }) {
+  const [hidden, setHidden] = React.useState(false);
+  if (hidden) return null;
+  const dismiss = () => {
+    setHidden(true);
+    onDismiss?.();
+  };
   return (
     <div className="pb-banner">
       {/* Ripple rings */}
@@ -100,25 +106,40 @@ function PromoBanner({ onDismiss }) {
       <BannerFish className="pb-fish--a" speed={0.85} phaseOffset={0} />
       <BannerFish className="pb-fish--b" speed={1.1} phaseOffset={Math.PI} />
 
-      {/* Content */}
+      {/* Content — Pricing and Promotions Terms v3.2, sections 3–5 */}
       <div className="pb-content">
         <div className="pb-text">
           <div className="d-flex align-items-center gap-2 mb-2">
             <div className="pb-icon">
-              <FiTruck />
+              <FiAlertCircle />
             </div>
-            <p className="pb-headline mb-0 pb-0">Wholesalers Are Coming Soon</p>
+            <p className="pb-headline mb-0 pb-0">Founding Breeder Offer</p>
           </div>
 
           <p className="pb-body">
-            We're currently onboarding trusted aquatic wholesalers to the platform. Soon you'll be able to source livestock, equipment, and supplies directly from verified wholesale partners across
-            the UK.
+            <span className="d-block">
+              New breeders get a <strong>60-day free trial</strong> from the day their provider account is approved. Nothing is charged during the trial.
+            </span>
+            <span className="d-block mt-2">
+              While founding places last (the first <strong>100</strong> breeders), the subscription is <strong>£19.99/month or £189.99/year</strong> instead of £24.99/month or £239.99/year. Your
+              place is secured when the trial starts with a valid payment method.
+            </span>
+            <span className="d-block mt-2">
+              Keep the founding rate for as long as your subscription continues. If you cancel, re-subscribe within 30 days to keep it. The 7% commission on in-app sales applies from day one,
+              including during the trial.
+            </span>
           </p>
+          <div className="pb-lock mt-3">
+            <FiLock /> Yours while you stay subscribed ·{" "}
+            <a href="/policies/aquaai_pricing_and_promotions.html" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
+              Pricing and Promotions Terms
+            </a>
+          </div>
         </div>
       </div>
 
       {/* Dismiss */}
-      <button className="pb-dismiss" onClick={onDismiss} aria-label="Dismiss">
+      <button className="pb-dismiss" onClick={dismiss} aria-label="Dismiss">
         <FiX />
       </button>
     </div>

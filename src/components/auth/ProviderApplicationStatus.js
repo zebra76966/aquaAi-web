@@ -299,7 +299,7 @@ function BreederPaymentFlow({ token, onPayLater }) {
                   </div>
                   <div className={`pas-plan-radio${isSel ? " checked" : ""}`}>{isSel && <FaCheck size={10} />}</div>
                 </div>
-                {plan.isPromo && <p className="pas-plan-promo">🔒 Early adopter price — locked in for life</p>}
+                {plan.isPromo && <p className="pas-plan-promo">🔒 Founding rate — yours while you stay subscribed</p>}
               </div>
             );
           })}

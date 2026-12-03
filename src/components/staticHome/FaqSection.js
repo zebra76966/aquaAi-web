@@ -40,15 +40,15 @@ const FAQ_CATEGORIES = [
     items: [
       {
         q: "What are the subscription tiers?",
-        a: "AQUA AI® operates a three-tier model:\n\nFree (£0): 1 habitat, species identification (image), basic water parameter tracking, basic care plan, peer-to-peer marketplace.\n\nPremium (£14.99/month or £139.99/year): Up to 3 habitats, disease detection, AquaBot (100 queries/month), marketplace selling, consultant booking, breeder purchasing, growth tracking, and full water intelligence.\n\nPro (£24.99/month or £239.99/year): Unlimited habitats including ponds, full AI capabilities, AquaBot (500 queries/month), preventative alerts, data export, and priority features.",
+        a: "AQUA AI® operates a three-tier model:\n\nFree (£0): 1 habitat, species identification (image), basic water parameter tracking, basic care plan, peer-to-peer marketplace.\n\nPremium (£14.99/month or £144.99/year): Up to 3 habitats, disease detection, AquaBot (100 queries/month), marketplace selling, consultant booking, breeder purchasing, growth tracking, and full water intelligence.\n\nPro (£24.99/month or £239.99/year): Unlimited habitats including ponds, full AI capabilities, AquaBot (500 queries/month), preventative alerts, data export, and priority features.",
       },
       {
         q: "Is there a promotional launch price?",
-        a: "Yes. The first 1,000 qualifying users (Premium and Pro) and the first 100 qualifying breeders receive grandfathered promotional pricing:\n\nPremium: £11.99/month or £114.99/year\nPro: £19.99/month or £189.99/year\nBreeder: £19.99/month or £189.99/year\n\nThis rate is locked in for the lifetime of your continuous subscription.",
+        a: "Yes. The first 1,000 qualifying Premium and Pro subscribers and the first 100 qualifying breeders who subscribe at aquaai.uk get promotional pricing:\n\nPremium: £11.99/month or £114.99/year\nPro: £19.99/month or £189.99/year\nBreeder (founding rate): £19.99/month or £189.99/year\n\nYou keep this price for as long as your paid subscription continues without a break. Full details are in our Pricing and Promotions Terms.",
       },
       {
         q: "What happens if I cancel my promotional subscription?",
-        a: "If you cancel, you have a 30-day grace period. If you re-subscribe within those 30 days, your promotional pricing is restored. After 30 days, you will be charged at the standard rate.",
+        a: "If you cancel, you have a 30-day grace period. If you re-subscribe within those 30 days, your promotional pricing is restored. After 30 days the promotional price is lost for good, and standard pricing applies if you come back.",
       },
       {
         q: "Can AQUA AI® change its prices?",
@@ -167,7 +167,7 @@ const FAQ_CATEGORIES = [
       },
       {
         q: "How much does it cost to be a Breeder?",
-        a: "The Breeder subscription is £24.99/month or £239.99/year. Early adopter promotional pricing (first 100 breeders) is £19.99/month or £189.99/year, locked in for life.",
+        a: "New breeders get a 60-day free trial, starting the day their provider account is approved. A payment method is needed to start it, but nothing is charged until the trial ends.\n\nThe Breeder subscription is £24.99/month or £239.99/year. While founding places last (the first 100 breeders) it's £19.99/month or £189.99/year, kept for as long as your subscription continues. A 7% commission applies to in-app sales from day one, including during the trial.",
       },
       {
         q: "What tools do Breeders get?",
@@ -175,7 +175,7 @@ const FAQ_CATEGORIES = [
       },
       {
         q: "How do I get paid for sales?",
-        a: "Payments are processed via Stripe Connect. You link your bank account during onboarding. When a buyer's payment clears, funds are released after the 7-day security hold and transferred to your account within 2–5 business days.",
+        a: "Payments are processed via Stripe Connect. You link your bank account during onboarding. Your payment is released as soon as the buyer confirms the order arrived and all is OK (if they don't confirm, it's released automatically after 7 days), then reaches your bank within 2–5 business days.",
       },
       {
         q: "Can I be both a Breeder and a Consultant?",
@@ -197,7 +197,7 @@ const FAQ_CATEGORIES = [
       },
       {
         q: "How much does it cost to be a Consultant?",
-        a: "The Consultant subscription is £50/month plus a 10% platform commission on all bookings. Commission is deducted at the point of payout — no upfront fees beyond the monthly subscription.",
+        a: "Consultants pay no subscription. Aqua AI's booking fee is 10% of your service price, paid by the client in the app; the client pays the remaining 90% to you directly.",
       },
       {
         q: "What services can I offer?",
