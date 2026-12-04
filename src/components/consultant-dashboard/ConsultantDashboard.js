@@ -104,7 +104,7 @@ function PromoBanner({ onDismiss }) {
       <BannerFish className="pb-fish--a" speed={0.85} phaseOffset={0} />
       <BannerFish className="pb-fish--b" speed={1.1} phaseOffset={Math.PI} />
 
-      {/* Content — Pricing and Promotions Terms v3.2, section 2 */}
+      {/* Content — Pricing and Promotions Terms v3.3, sections 2 and 4 */}
       <div className="pb-content">
         <div className="pb-text">
           <div className="d-flex align-items-center gap-2 mb-2">
@@ -116,10 +116,12 @@ function PromoBanner({ onDismiss }) {
 
           <p className="pb-body">
             <span className="d-block">
-              Consultants pay <strong>no subscription</strong>. Your clients pay Aqua AI's <strong>10% booking fee</strong> in the app, and pay the remaining <strong>90%</strong> of your service price
-              to you directly.
+              Consultants pay <strong>no subscription</strong>. Your clients pay Aqua AI's <strong>10% booking fee</strong> in the app, and pay the rest of your service price to you
+              directly.
             </span>
-            <span className="d-block mt-2">Set your own services and prices, and keep your calendar up to date so clients can book you.</span>
+            <span className="d-block mt-2">
+              For the first <strong>100 approved consultants</strong>, the booking fee is <strong>5% for their first 12 months</strong>, then 10%.
+            </span>
           </p>
           <div className="pb-lock mt-3">
             <FiCheck /> £0 to list your services ·{" "}

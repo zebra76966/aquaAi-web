@@ -378,7 +378,8 @@ export default function ProviderApplicationStatus() {
         setBreederMsg(bJson?.data?.message || "");
 
         /* Read is_payment_completed from the breeder response */
-        const paymentDone = bJson?.data?.status?.is_payment_completed;
+        // No breeder subscription any more (Policy Pack v3.3): never ask approved breeders to pay.
+        const paymentDone = true; // was: bJson?.data?.status?.is_payment_completed
 
         /* Only mark as incomplete when the field is explicitly false */
         if (paymentDone === false) {

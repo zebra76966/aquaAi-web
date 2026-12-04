@@ -152,14 +152,14 @@ export default function ConsultantOutreachPage() {
             </div>
             <div className="otr-stat-card">
               <div className="otr-stat-value">10%</div>
-              <div className="otr-stat-label">deposit, paid by the customer</div>
+              <div className="otr-stat-label">booking fee, paid by the customer</div>
             </div>
           </div>
 
           <div className="otr-body">
             <p>
-              When a customer books you, they pay a 10% deposit through the app to secure the slot — that deposit is our fee. You collect the remaining balance directly, in person, however you
-              normally take payment.
+              When a customer books you, they pay a 10% booking fee through the app to secure the slot — that's our fee. You collect the rest of your price directly, in person, however you
+              normally take payment. The first 100 approved consultants have a 5% booking fee for their first 12 months.
             </p>
             <p>You never write us a cheque. Ever. If you don't get booked, we don't get paid. Our incentive is identical to yours.</p>
           </div>

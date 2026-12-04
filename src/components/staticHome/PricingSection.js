@@ -53,8 +53,8 @@ function BannerFish({ className, speed, phaseOffset }) {
 /* ── Promo Banner ─────────────────────────────────────── */
 function PromoBanner({ usersPromo, breederPromo, onDismiss }) {
   const hasUserPromo = usersPromo?.available;
-  const hasBreederPromo = breederPromo?.available;
-  if (!hasUserPromo && !hasBreederPromo) return null;
+  // Breeders no longer have a subscription promo (Policy Pack v3.3)
+  if (!hasUserPromo) return null;
 
   return (
     <div className="pb-banner">
@@ -83,11 +83,6 @@ function PromoBanner({ usersPromo, breederPromo, onDismiss }) {
               </span>
             )}
 
-            {hasBreederPromo && (
-              <span>
-                <strong>{breederPromo.slots_remaining} </strong>Breeder spots left.{" "}
-              </span>
-            )}
 
             <hr />
 
@@ -98,11 +93,9 @@ function PromoBanner({ usersPromo, breederPromo, onDismiss }) {
               </span>
             )}
 
-            {hasBreederPromo && (
-              <span className="d-block mt-2">
-                The first 100 <strong>Breeders</strong> get a <strong>60-day free trial</strong>, then the founding rate of <strong>£19.99/month</strong> or £189.99/year.
-              </span>
-            )}
+            <span className="d-block mt-2">
+              <strong>Breeders and consultants</strong> pay no subscription. The first 100 approved in each role get a founding rate of <strong>5% for 12 months</strong>.
+            </span>
 
             <span className="d-block mt-2 fw-bold fs-6 mt-2">Keep your price for as long as your subscription continues. Cancel and re-subscribe within 30 days to keep it.</span>
           </p>
@@ -244,13 +237,34 @@ function UserPlans({ plans, annual }) {
   );
 }
 
-function BreederPlan({ plans, annual }) {
-  const plan = plans.find((p) => p.key === "breeder");
-  if (!plan) return null;
+// Breeders pay no subscription (Policy Pack v3.3): 7% commission on in-app sales,
+// 5% for the first 100 approved breeders for 12 months.
+function BreederPlan() {
+  const navigate = useNavigate();
+  const features = ["Your own store in the Aqua AI app", "Manage species and stock", "Collection and delivery orders", "Analytics dashboard", "Trust intelligence", "7% commission on in-app sales, including card and payout fees"];
   return (
     <div className="pricing-single-wrap">
       <div className="pricing-card pricing-card--highlight pricing-card--wide">
-        <PlanCard plan={plan} annual={annual} highlight popularLabel="Breeder Plan" />
+        <div className="pricing-popular">Breeder</div>
+        <h3 className="pricing-plan-name">Aquatic Breeders</h3>
+        <div className="pricing-price">
+          <span className="pricing-promo">£0</span>
+          <span className="pricing-period fw-bold "> subscription</span>
+        </div>
+        <p className="pricing-promo-note">
+          <FiLock size={13} /> Founding rate: the first 100 approved breeders pay 5% for 12 months.
+        </p>
+        <ul className="pricing-features">
+          {features.map((f) => (
+            <li key={f}>
+              <FiCheck className="pricing-check" />
+              {f}
+            </li>
+          ))}
+        </ul>
+        <button onClick={() => navigate("/register/?isprovider=true")} className="pricing-cta pricing-cta--primary">
+          Apply as Breeder
+        </button>
       </div>
       <p style={{ textAlign: "center", marginTop: 16 }}>
         <a href="/why-sell-with-us" style={{ color: "#00e5ff", fontWeight: 600, textDecoration: "none" }}>
@@ -273,6 +287,9 @@ function ConsultantPlan() {
           <span className="pricing-promo">£0</span>
           <span className="pricing-period fw-bold "> subscription</span>
         </div>
+        <p className="pricing-promo-note">
+          <FiLock size={13} /> Founding rate: a 5% booking fee for the first 100 approved consultants, for 12 months.
+        </p>
         <ul className="pricing-features">
           {features.map((f) => (
             <li key={f}>
@@ -328,7 +345,7 @@ export default function PricingSection() {
     })();
   }, []);
 
-  const anyPromo = promo.users?.available || promo.breeder?.available;
+  const anyPromo = promo.users?.available;
 
   return (
     <section className="pricing-section" id="pricing">
@@ -353,7 +370,7 @@ export default function PricingSection() {
           ))}
         </div>
 
-        {tab !== "consultants" && (
+        {tab === "users" && (
           <div className="pricing-toggle">
             <span className={!annual ? "toggle-active" : ""}>Monthly</span>
             <button className={`toggle-switch${annual ? " on" : ""}`} onClick={() => setAnnual(!annual)} aria-label="Toggle annual billing">
@@ -387,7 +404,7 @@ export default function PricingSection() {
         {!loading && !error && (
           <>
             {tab === "users" && <UserPlans plans={plans} annual={annual} />}
-            {tab === "breeders" && <BreederPlan plans={plans} annual={annual} />}
+            {tab === "breeders" && <BreederPlan />}
             {tab === "consultants" && <ConsultantPlan />}
           </>
         )}

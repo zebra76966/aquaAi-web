@@ -106,31 +106,27 @@ function PromoBanner({ onDismiss }) {
       <BannerFish className="pb-fish--a" speed={0.85} phaseOffset={0} />
       <BannerFish className="pb-fish--b" speed={1.1} phaseOffset={Math.PI} />
 
-      {/* Content — Pricing and Promotions Terms v3.2, sections 3–5 */}
+      {/* Content — Pricing and Promotions Terms v3.3, sections 2 and 4 */}
       <div className="pb-content">
         <div className="pb-text">
           <div className="d-flex align-items-center gap-2 mb-2">
             <div className="pb-icon">
               <FiAlertCircle />
             </div>
-            <p className="pb-headline mb-0 pb-0">Founding Breeder Offer</p>
+            <p className="pb-headline mb-0 pb-0">No Subscription. Founding Rate 5%.</p>
           </div>
 
           <p className="pb-body">
             <span className="d-block">
-              New breeders get a <strong>60-day free trial</strong> from the day their provider account is approved. Nothing is charged during the trial.
+              Listing and selling on Aqua AI is free: there's <strong>no subscription</strong>. You only pay a <strong>7% commission</strong> on in-app sales, which includes card processing and
+              payout fees.
             </span>
             <span className="d-block mt-2">
-              While founding places last (the first <strong>100</strong> breeders), the subscription is <strong>£19.99/month or £189.99/year</strong> instead of £24.99/month or £239.99/year. Your
-              place is secured when the trial starts with a valid payment method.
-            </span>
-            <span className="d-block mt-2">
-              Keep the founding rate for as long as your subscription continues. If you cancel, re-subscribe within 30 days to keep it. The 7% commission on in-app sales applies from day one,
-              including during the trial.
+              The first <strong>100 approved breeders</strong> pay <strong>5% for their first 12 months</strong>, then 7%.
             </span>
           </p>
           <div className="pb-lock mt-3">
-            <FiLock /> Yours while you stay subscribed ·{" "}
+            <FiCheck /> £0 to list and sell ·{" "}
             <a href="/policies/aquaai_pricing_and_promotions.html" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
               Pricing and Promotions Terms
             </a>

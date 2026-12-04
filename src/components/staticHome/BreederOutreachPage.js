@@ -156,21 +156,21 @@ export default function BreederOutreachPage() {
         <div className="otr-block" style={{ marginTop: 0 }}>
           <h2 className="otr-h2">What it costs</h2>
           <div className="otr-body">
-            <p>eBay takes 10–11% — and won't let you sell live species at all. That single line is what reframes 7.5% from a fee you're paying to a bargain you're getting.</p>
+            <p>eBay takes 10–11% — and won't let you sell live species at all. That single line is what reframes 7% from a fee you're paying to a bargain you're getting.</p>
           </div>
 
           <div className="otr-price-row">
             <div className="otr-stat-card">
-              <div className="otr-stat-value">£24.99</div>
-              <div className="otr-stat-label">per month</div>
+              <div className="otr-stat-value">£0</div>
+              <div className="otr-stat-label">subscription</div>
             </div>
             <div className="otr-stat-card">
-              <div className="otr-stat-value">7.5%</div>
-              <div className="otr-stat-label">on completed sales</div>
+              <div className="otr-stat-value">7%</div>
+              <div className="otr-stat-label">on in-app sales</div>
             </div>
           </div>
           <p className="otr-fineprint">
-            Card processing is included. Our actual platform fee is around 5% — for qualified buyers, delivered to you, with the fulfilment, dispute handling and payouts run for you.
+            Card processing and payout fees are included — for qualified buyers, delivered to you, with the fulfilment, dispute handling and payouts run for you.
           </p>
 
           <div className="otr-body">
@@ -179,8 +179,8 @@ export default function BreederOutreachPage() {
         </div>
 
         <p className="otr-quote">
-          Early adopter pricing — locked for life
-          <span>The first 100 breeders lock their rate permanently.</span>
+          Founding breeders pay 5%
+          <span>The first 100 approved breeders pay 5% on in-app sales for their first 12 months, then 7%.</span>
         </p>
 
         <div className="otr-cta-wrap">

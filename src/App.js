@@ -21,7 +21,6 @@ import PaymentSuccess from "./components/auth/PaymentSuccess";
 import PaymentFail from "./components/auth/PaymentFail";
 
 import BreederApply from "./components/breeder/BreederApply";
-import BreederPayment from "./components/breeder/BreederPayment";
 import ConsultantApply from "./components/consultant/ConsultantApply";
 
 import AdminDashboard from "./components/admin/AdminDashboard";
@@ -122,6 +121,7 @@ function AppContent() {
         <Route path="/legal" element={<StaticRedirect to="/policies/index.html" />} />
         <Route path="/policies" element={<StaticRedirect to="/policies/index.html" />} />
         <Route path="/provider-outreach-privacy" element={<StaticRedirect to="/policies/aquaai_provider_outreach_privacy_notice.html" />} />
+        <Route path="/acceptable-use" element={<StaticRedirect to="/policies/aquaai_acceptable_use_policy.html" />} />
         <Route path="/role-redirect" element={<RoleRedirect />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -148,7 +148,8 @@ function AppContent() {
 
         {/* Admin */}
         <Route path="/breeder" element={<BreederApply />} />
-        <Route path="/breeder/:breederId/payments/" element={<BreederPayment />} />
+        {/* No breeder subscription any more (Policy Pack v3.3) — old payment links go to the status page */}
+        <Route path="/breeder/:breederId/payments/" element={<Navigate to="/provider-status" replace />} />
         <Route path="/consultant" element={<ConsultantApply />} />
         <Route path="/admin" element={<AdminDashboard />} />
       </Routes>

@@ -403,43 +403,14 @@ export default function BreederApply() {
     }
   };
 
-  /* ── subscribe + auto-submit ─────────────────────── */
-  const handleSubscribeAndSubmit = async () => {
+  /* ── submit application ───────────────────────────
+     There's no breeder subscription (Policy Pack v3.3, 30 Nov 2026): the
+     application is submitted straight away, with nothing to pay. */
+  const handleSubmit = async () => {
     if (!validateStep()) return;
     setSubscribing(true);
     setError("");
     try {
-      /* 1. Subscribe — get payment URL */
-      const subRes = await fetch(`${baseUrl}/subscription/subscription/breeder/subscribe/`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ billing_period: billing, plan_key: selectedPlan }),
-      });
-      const subJson = await subRes.json();
-
-      if (!subRes.ok) {
-        setError(subJson.message || "Subscription failed. Please try again.");
-        return;
-      }
-
-      // const checkoutUrl = subJson?.data?.checkout_url ?? subJson?.checkout_url ?? null;
-
-      // if (checkoutUrl) {
-      //   /* Store full checkout data and submit application, then show payment screen */
-      //   await submitApplication();
-      //   setCheckoutData({
-      //     url: checkoutUrl,
-      //     plan_key: subJson?.data?.plan_key ?? selectedPlan,
-      //     billing_period: subJson?.data?.billing_period ?? billing,
-      //     original_price: subJson?.data?.original_price ?? 0,
-      //     discounted_price: subJson?.data?.discounted_price ?? 0,
-      //     credit_used: subJson?.data?.credit_used ?? 0,
-      //     launch_pricing: subJson?.data?.launch_pricing_eligible ?? false,
-      //   });
-      //   return;
-      // }
-
-      /* No checkout URL — credit covered it fully, just submit */
       await submitApplication();
       navigate("/providers/application/success");
     } catch (err) {
@@ -686,7 +657,11 @@ export default function BreederApply() {
         <p>
           I agree to the{" "}
           <a href="/policies/aquaai_terms_and_conditions.html" target="_blank" rel="noreferrer">
-            Terms of Service
+            Terms and Conditions
+          </a>{" "}
+          and{" "}
+          <a href="/policies/aquaai_acceptable_use_policy.html" target="_blank" rel="noreferrer">
+            Acceptable Use Policy
           </a>
         </p>
       </div>
@@ -694,8 +669,12 @@ export default function BreederApply() {
         <div className={`br-agree-box ${agreeGuidelines ? "checked" : ""}`}>{agreeGuidelines && <FaCheckCircle size={13} />}</div>
         <p>
           I agree to the{" "}
+          <a href="/policies/aquaai_provider_policy.html" target="_blank" rel="noreferrer">
+            Provider Policy
+          </a>{" "}
+          and{" "}
           <a href="/policies/aquaai_marketplace_policy.html" target="_blank" rel="noreferrer">
-            Breeder marketplace Guidelines
+            Marketplace Policy
           </a>
         </p>
       </div>
@@ -846,14 +825,14 @@ export default function BreederApply() {
                 Continue <FaChevronRight size={12} />
               </button>
             ) : (
-              <button className="br-btn-submit" onClick={handleSubscribeAndSubmit} disabled={subscribing}>
+              <button className="br-btn-submit" onClick={handleSubmit} disabled={subscribing}>
                 {subscribing ? (
                   <>
-                    <Spinner size="sm" animation="border" /> Processing…
+                    <Spinner size="sm" animation="border" /> Submitting…
                   </>
                 ) : (
                   <>
-                    <FaCrown size={13} /> Subscribe & Submit
+                    <FaCheckCircle size={13} /> Submit Application
                   </>
                 )}
               </button>

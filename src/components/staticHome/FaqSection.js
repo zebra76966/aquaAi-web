@@ -44,7 +44,7 @@ const FAQ_CATEGORIES = [
       },
       {
         q: "Is there a promotional launch price?",
-        a: "Yes. The first 1,000 qualifying Premium and Pro subscribers and the first 100 qualifying breeders who subscribe at aquaai.uk get promotional pricing:\n\nPremium: £11.99/month or £114.99/year\nPro: £19.99/month or £189.99/year\nBreeder (founding rate): £19.99/month or £189.99/year\n\nYou keep this price for as long as your paid subscription continues without a break. Full details are in our Pricing and Promotions Terms.",
+        a: "Yes. The first 1,000 qualifying Premium and Pro subscribers who subscribe at aquaai.uk get promotional pricing:\n\nPremium: £11.99/month or £114.99/year\nPro: £19.99/month or £189.99/year\n\nYou keep this price for as long as your paid subscription continues without a break. Full details are in our Pricing and Promotions Terms.",
       },
       {
         q: "What happens if I cancel my promotional subscription?",
@@ -163,11 +163,11 @@ const FAQ_CATEGORIES = [
     items: [
       {
         q: "How do I become a Breeder on AQUA AI®?",
-        a: "Download the Aqua Providers app, tap Sign Up, and select Breeder as your provider role. Complete the application with your business details, species specialisms, and location. Once approved, subscribe to activate your Breeder account.",
+        a: "Apply on the website at www.aquaai.uk/register: create your account, choose Breeder as your provider role, and complete the application with your business details and species. There's nothing to pay to join. Once you're approved, you'll get an email, and you can sign in to the Aqua Providers app with the same details.",
       },
       {
         q: "How much does it cost to be a Breeder?",
-        a: "New breeders get a 60-day free trial, starting the day their provider account is approved. A payment method is needed to start it, but nothing is charged until the trial ends.\n\nThe Breeder subscription is £24.99/month or £239.99/year. While founding places last (the first 100 breeders) it's £19.99/month or £189.99/year, kept for as long as your subscription continues. A 7% commission applies to in-app sales from day one, including during the trial.",
+        a: "There's no subscription: listing and selling is free. Aqua AI charges a 7% commission on in-app sales, which includes card processing and payout fees.\n\nThe first 100 approved breeders pay a founding rate of 5% for their first 12 months, then 7%.",
       },
       {
         q: "What tools do Breeders get?",
@@ -193,11 +193,11 @@ const FAQ_CATEGORIES = [
     items: [
       {
         q: "How do I become a Consultant on AQUA AI®?",
-        a: "Download the Aqua Providers app, tap Sign Up, and select Consultancy as your provider role. Complete your application with credentials, service areas, and availability. Once approved, your profile becomes discoverable in the Consultant Directory.",
+        a: "Apply on the website at www.aquaai.uk/register: create your account, choose Consultancy as your provider role, and complete your application with your credentials, service areas and availability. There's nothing to pay to join. Once approved, sign in to the Aqua Providers app and your profile becomes discoverable in the Consultant Directory.",
       },
       {
         q: "How much does it cost to be a Consultant?",
-        a: "Consultants pay no subscription. Aqua AI's booking fee is 10% of your service price, paid by the client in the app; the client pays the remaining 90% to you directly.",
+        a: "Consultants pay no subscription. Aqua AI's booking fee is 10% of your service price, paid by the client in the app; the client pays the rest of the service price to you directly.\n\nFor the first 100 approved consultants, the booking fee is 5% for their first 12 months, then 10%.",
       },
       {
         q: "What services can I offer?",
