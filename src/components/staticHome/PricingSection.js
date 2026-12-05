@@ -83,21 +83,23 @@ function PromoBanner({ usersPromo, breederPromo, onDismiss }) {
               </span>
             )}
 
-
             <hr />
 
-            {hasUserPromo && (
-              <span className="d-block mt-2">
-                The first 1,000 qualifying <strong>Premium and Pro</strong> subscribers pay <strong>£11.99/month</strong> (Premium) or <strong>£19.99/month</strong> (Pro) when they subscribe at
-                aquaai.uk.
-              </span>
-            )}
-
+            {/* Client wording, 5 Dec 2026 */}
             <span className="d-block mt-2">
-              <strong>Breeders and consultants</strong> pay no subscription. The first 100 approved in each role get a founding rate of <strong>5% for 12 months</strong>.
+              The first 1,000 qualifying <strong>Premium and Pro</strong> subscribers pay <strong>£11.99/month</strong> (Premium) or <strong>£19.99/month</strong> (Pro) when they subscribe at
+              aquaai.uk.
+            </span>
+            <span className="d-block">vs normal monthly price of £14.99 and £24.99</span>
+
+            <span className="d-block mt-3">
+              <strong>Breeders and Consultants pay NO SUBSCRIPTION.</strong>
+            </span>
+            <span className="d-block">
+              The first 100 Breeders and first 100 Consultants qualify for <strong>50% off rate of 5% for 12 months</strong>
             </span>
 
-            <span className="d-block mt-2 fw-bold fs-6 mt-2">Keep your price for as long as your subscription continues. Cancel and re-subscribe within 30 days to keep it.</span>
+            <span className="d-block mt-3 fw-bold fs-6">Keep your price for as long as your subscription continues.</span>
           </p>
           <div className="pb-lock mt-3">
             <FiLock /> Yours while you stay subscribed ·{" "}
@@ -241,7 +243,14 @@ function UserPlans({ plans, annual }) {
 // 5% for the first 100 approved breeders for 12 months.
 function BreederPlan() {
   const navigate = useNavigate();
-  const features = ["Your own store in the Aqua AI app", "Manage species and stock", "Collection and delivery orders", "Analytics dashboard", "Trust intelligence", "7% commission on in-app sales, including card and payout fees"];
+  const features = [
+    "Your own store in the Aqua AI app",
+    "Manage species and stock",
+    "Collection and delivery orders",
+    "Analytics dashboard",
+    "Trust intelligence",
+    "7% commission on in-app sales, including card and payout fees",
+  ];
   return (
     <div className="pricing-single-wrap">
       <div className="pricing-card pricing-card--highlight pricing-card--wide">
@@ -277,7 +286,15 @@ function BreederPlan() {
 
 function ConsultantPlan() {
   const navigate = useNavigate();
-  const features = ["Service listing", "Calendar management", "Booking management", "Client data access", "Analytics dashboard", "Trust intelligence", "No subscription: clients pay a 10% booking fee in the app"];
+  const features = [
+    "Service listing",
+    "Calendar management",
+    "Booking management",
+    "Client data access",
+    "Analytics dashboard",
+    "Trust intelligence",
+    "No subscription: clients pay a 10% booking fee in the app",
+  ];
   return (
     <div className="pricing-single-wrap">
       <div className="pricing-card pricing-card--highlight pricing-card--wide">
