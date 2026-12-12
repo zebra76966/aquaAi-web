@@ -1382,3 +1382,255 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .br-plans-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
 }
+
+/* ═══════════════════════════════════════════════════════
+   Consultant documents — Insurance + Qualifications steps
+═══════════════════════════════════════════════════════ */
+.ca-intro {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin: 0 0 16px;
+}
+
+.ca-note {
+  font-size: 12.5px;
+  color: var(--text-3);
+  margin: 8px 2px 0;
+}
+.ca-note-warn {
+  color: var(--danger);
+}
+
+/* Drop zone */
+.ca-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 26px 18px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+  margin: 0;
+}
+.ca-drop:hover,
+.ca-drop.over {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.ca-drop-icon {
+  font-size: 26px;
+  color: var(--accent-2);
+  margin-bottom: 2px;
+}
+.ca-drop-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.ca-drop-hint {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* File / certificate rows */
+.ca-file,
+.ca-existing,
+.ca-cert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.ca-file {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+}
+.ca-existing {
+  margin-bottom: 12px;
+}
+.ca-file-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-2);
+  font-size: 14px;
+}
+.ca-file-text {
+  flex: 1;
+  min-width: 0;
+}
+.ca-file-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ca-file-meta {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ca-icon-btn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.ca-icon-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+/* Status pill */
+.ca-status {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+.ca-status-approved,
+.ca-status-verified {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+}
+.ca-status-rejected,
+.ca-status-expired {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* Certificates */
+.ca-cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ca-cert-form {
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 16px 14px;
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+}
+.ca-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ca-date {
+  display: block;
+  margin: 0;
+}
+.ca-date > span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-3);
+  margin: 0 0 6px 2px;
+}
+.ca-date input[type="date"] {
+  color-scheme: dark;
+  min-height: 46px;
+}
+[data-theme="light"] .ca-date input[type="date"] {
+  color-scheme: light;
+}
+.ca-cert-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ca-add-btn,
+.ca-add-another {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-family: "Geist", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ca-add-btn {
+  border: 1.5px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-2);
+  padding: 11px 18px;
+}
+.ca-add-btn:hover {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.ca-add-another {
+  width: 100%;
+  border: 1.5px dashed var(--border-strong);
+  background: none;
+  color: var(--accent-2);
+  padding: 13px;
+}
+.ca-add-another:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+@media (max-width: 767px) {
+  .ca-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ca-date {
+    margin-bottom: 2px;
+  }
+  .ca-cert-form {
+    padding: 14px 12px 12px;
+  }
+  .ca-cert-actions {
+    flex-direction: column-reverse;
+  }
+  .ca-cert-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.br-review-value.ca-review-wrap {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
