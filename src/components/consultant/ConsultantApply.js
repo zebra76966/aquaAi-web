@@ -13,6 +13,7 @@ import {
   FaCheckCircle,
   FaChevronRight,
   FaShieldAlt,
+  FaCertificate,
   FaUserMd,
   FaClipboardList,
   FaCheck,
@@ -23,11 +24,6 @@ import {
   FaCloudUploadAlt,
   FaFileAlt,
   FaTrashAlt,
-  FaPlus,
-  FaCalendarAlt,
-  FaHashtag,
-  FaUniversity,
-  FaAward,
   FaExternalLinkAlt,
 } from "react-icons/fa";
 import { RiArrowLeftLine } from "react-icons/ri";
@@ -37,24 +33,21 @@ import ThemeToggle from "../ThemeToggle";
 import { AuthContext } from "../auth/authcontext";
 
 /* ─────────────────────────────────────────────────────
-   STEPS — 6 steps, no plan/subscription
+   STEPS — 5 steps, no plan/subscription
 ───────────────────────────────────────────────────── */
 const STEPS_META = [
   { title: "Business Info", subtitle: "Tell us about your consultancy", icon: FaBuilding },
   { title: "Online Presence", subtitle: "Where can clients find you?", icon: FaGlobe },
   { title: "Expertise", subtitle: "Your experience & specialisation", icon: FaUserMd },
   { title: "Insurance", subtitle: "Upload your insurance certificate", icon: FaShieldAlt },
-  { title: "Qualifications", subtitle: "Add your consultant certificates", icon: FaAward },
   { title: "Review & Submit", subtitle: "Confirm your details", icon: FaClipboardList },
 ];
 
 // Step indexes (keeps validation readable if steps move)
 const S_INSURANCE = 3;
-const S_QUALIFICATIONS = 4;
 
-// Flip to false to make a document optional
+// Flip to false to make insurance optional
 const REQUIRE_INSURANCE = true;
-const REQUIRE_CERTIFICATE = true;
 
 /* ─────────────────────────────────────────────────────
    DOCUMENT HELPERS
@@ -104,8 +97,6 @@ const readError = async (res, fallback) => {
   }
   return fallback;
 };
-
-const EMPTY_CERT = { title: "", issuingBody: "", issueDate: "", expiryDate: "", number: "", file: null };
 
 const TOTAL_STEPS = STEPS_META.length;
 
@@ -222,18 +213,14 @@ export default function ConsultantApply() {
   const [address, setAddress] = useState("");
   const [years, setYears] = useState("");
   const [specialization, setSpecialization] = useState("");
+  const [certifications, setCertifications] = useState("");
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [agreeGuidelines, setAgreeGuidelines] = useState(false);
 
-  // Insurance + qualification documents
+  // Insurance document
   const [insuranceFile, setInsuranceFile] = useState(null);
   const [insuranceUploaded, setInsuranceUploaded] = useState(false);
   const [existingInsurance, setExistingInsurance] = useState(null); // latest upload on the account, if any
-  const [certs, setCerts] = useState([]); // { ...EMPTY_CERT, id, uploaded }
-  const [existingCerts, setExistingCerts] = useState([]);
-  const [certDraft, setCertDraft] = useState(EMPTY_CERT);
-  const [certFormOpen, setCertFormOpen] = useState(true);
-  const [certError, setCertError] = useState("");
   const [submitLabel, setSubmitLabel] = useState("Submitting…");
   const appliedRef = useRef(false); // application saved; a retry only re-sends failed uploads
 
@@ -275,26 +262,13 @@ export default function ConsultantApply() {
     } catch {
       /* silent */
     }
-    try {
-      const res = await fetch(`${baseUrl}/consultants/certificate/`, { headers });
-      if (res.ok) setExistingCerts(asList(await res.json()).filter((d) => d?.title || docUrl(d)));
-    } catch {
-      /* silent */
-    }
   }, [token]);
 
   useEffect(() => {
     loadDocuments();
   }, [loadDocuments]);
 
-  useEffect(() => {
-    if (existingCerts.length && !certs.length) setCertFormOpen(false);
-  }, [existingCerts.length]); // eslint-disable-line react-hooks/exhaustive-deps
-
   const hasInsurance = !!insuranceFile || (existingInsurance && docStatus(existingInsurance) !== "rejected");
-  const usableExistingCerts = existingCerts.filter((c) => !["rejected", "expired"].includes(docStatus(c)));
-  const hasCertificate = certs.length > 0 || usableExistingCerts.length > 0;
-
   const pickInsurance = (f) => {
     const msg = checkFile(f);
     if (msg) return setError(msg);
@@ -302,28 +276,6 @@ export default function ConsultantApply() {
     setInsuranceFile(f);
     setInsuranceUploaded(false);
   };
-
-  const setDraft = (key) => (e) => setCertDraft((d) => ({ ...d, [key]: e.target.value }));
-
-  const addCert = () => {
-    const d = certDraft;
-    if (!d.title.trim()) return setCertError("Please enter the certificate title.");
-    if (!d.issuingBody.trim()) return setCertError("Please enter who issued the certificate.");
-    if (d.issueDate && d.expiryDate && d.expiryDate <= d.issueDate) return setCertError("The expiry date must be after the issue date.");
-    if (d.expiryDate && new Date(d.expiryDate) < new Date(new Date().toDateString()))
-      return setCertError("This certificate has expired. Please add a current one.");
-    const fileMsg = checkFile(d.file);
-    if (fileMsg) return setCertError(fileMsg === "Please choose a file." ? "Please upload a copy of the certificate." : fileMsg);
-    setCerts((list) => [...list, { ...d, title: d.title.trim(), issuingBody: d.issuingBody.trim(), number: d.number.trim(), id: Date.now(), uploaded: false }]);
-    setCertDraft(EMPTY_CERT);
-    setCertError("");
-    setCertFormOpen(false);
-    setError("");
-  };
-
-  const removeCert = (id) => setCerts((list) => list.filter((c) => c.id !== id));
-
-  const draftStarted = Object.entries(certDraft).some(([, v]) => (typeof v === "string" ? v.trim() : v));
 
   const toggleService = (id) => setSelectedServices((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
@@ -343,14 +295,6 @@ export default function ConsultantApply() {
     }
     if (step === S_INSURANCE && REQUIRE_INSURANCE && !hasInsurance) {
       setError("Please upload your insurance certificate to continue.");
-      return false;
-    }
-    if (step === S_QUALIFICATIONS && draftStarted) {
-      setError("You have a certificate that isn't added yet. Press “Add certificate” or clear it.");
-      return false;
-    }
-    if (step === S_QUALIFICATIONS && REQUIRE_CERTIFICATE && !hasCertificate) {
-      setError("Please add at least one qualification certificate to continue.");
       return false;
     }
     if (step === TOTAL_STEPS - 1 && (!agreeTerms || !agreeGuidelines)) {
@@ -390,7 +334,10 @@ export default function ConsultantApply() {
           business_address: address,
           years_experience: Number(years) || 0,
           specialization,
-          certifications: [...existingCerts.map((c) => c.title), ...certs.map((c) => c.title)].filter(Boolean),
+          certifications: certifications
+            .split(",")
+            .map((x) => x.trim())
+            .filter(Boolean),
           agree_terms: true,
           agree_guidelines: true,
         };
@@ -426,26 +373,6 @@ export default function ConsultantApply() {
         else failed.push(`insurance certificate (${await readError(res, "upload failed")})`);
       } catch {
         failed.push("insurance certificate");
-      }
-    }
-
-    const toSend = certs.filter((c) => !c.uploaded);
-    for (let i = 0; i < toSend.length; i++) {
-      const c = toSend[i];
-      setSubmitLabel(toSend.length > 1 ? `Uploading certificate ${i + 1} of ${toSend.length}…` : "Uploading certificate…");
-      try {
-        const fd = new FormData();
-        fd.append("document", c.file);
-        fd.append("title", c.title);
-        fd.append("issuing_body", c.issuingBody);
-        if (c.issueDate) fd.append("issue_date", c.issueDate);
-        if (c.expiryDate) fd.append("expiry_date", c.expiryDate);
-        if (c.number) fd.append("certificate_number", c.number);
-        const res = await fetch(`${baseUrl}/consultants/certificate/`, { method: "POST", headers: auth, body: fd });
-        if (res.ok) setCerts((list) => list.map((x) => (x.id === c.id ? { ...x, uploaded: true } : x)));
-        else failed.push(`“${c.title}” (${await readError(res, "upload failed")})`);
-      } catch {
-        failed.push(`“${c.title}”`);
       }
     }
 
@@ -509,6 +436,9 @@ export default function ConsultantApply() {
           onChange={(e) => setSpecialization(e.target.value)}
         />
       </Field>
+      <Field icon={FaCertificate}>
+        <input className="br-input" placeholder="Certifications (comma separated)" value={certifications} onChange={(e) => setCertifications(e.target.value)} />
+      </Field>
     </motion.div>,
 
     /* 3 — Insurance */
@@ -549,137 +479,8 @@ export default function ConsultantApply() {
       )}
     </motion.div>,
 
-    /* 4 — Qualifications */
+    /* 4 — Review & Submit */
     <motion.div key="s4" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }}>
-      <p className="ca-intro">
-        Add the qualifications that show your expertise, such as a fish husbandry or aquatic health certificate. You can add more than one.
-      </p>
-
-      {(existingCerts.length > 0 || certs.length > 0) && (
-        <div className="ca-cert-list">
-          {existingCerts.map((c, i) => (
-            <div key={`e${c.id ?? i}`} className="ca-cert">
-              <div className="ca-file-icon">
-                <FaAward />
-              </div>
-              <div className="ca-file-text">
-                <div className="ca-file-name">{c.title || "Certificate"}</div>
-                <div className="ca-file-meta">
-                  {[c.issuing_body, c.issue_date && `Issued ${fmtDate(c.issue_date)}`, c.expiry_date && `Expires ${fmtDate(c.expiry_date)}`]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </div>
-              </div>
-              <StatusPill status={docStatus(c)} />
-              {docUrl(c) && (
-                <a className="ca-icon-btn" href={docUrl(c)} target="_blank" rel="noreferrer" aria-label="View document">
-                  <FaExternalLinkAlt size={11} />
-                </a>
-              )}
-            </div>
-          ))}
-          {certs.map((c) => (
-            <div key={c.id} className="ca-cert">
-              <div className="ca-file-icon">
-                <FaAward />
-              </div>
-              <div className="ca-file-text">
-                <div className="ca-file-name">{c.title}</div>
-                <div className="ca-file-meta">
-                  {[c.issuingBody, c.issueDate && `Issued ${fmtDate(c.issueDate)}`, c.expiryDate && `Expires ${fmtDate(c.expiryDate)}`, c.file?.name]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </div>
-              </div>
-              {c.uploaded ? (
-                <span className="ca-status ca-status-approved">Uploaded</span>
-              ) : (
-                <button type="button" className="ca-icon-btn" onClick={() => removeCert(c.id)} aria-label="Remove certificate">
-                  <FaTrashAlt size={12} />
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {certFormOpen ? (
-        <div className="ca-cert-form">
-          <div className="br-section-label">{certs.length || existingCerts.length ? "Another certificate" : "Certificate details"}</div>
-          <Field icon={FaAward}>
-            <input
-              className="br-input"
-              placeholder="Title * (e.g. Level 3 Certificate in Fish Husbandry)"
-              value={certDraft.title}
-              onChange={setDraft("title")}
-            />
-          </Field>
-          <Field icon={FaUniversity}>
-            <input className="br-input" placeholder="Issuing body * (e.g. City & Guilds)" value={certDraft.issuingBody} onChange={setDraft("issuingBody")} />
-          </Field>
-          <div className="ca-row">
-            <label className="ca-date">
-              <span>Issue date</span>
-              <Field icon={FaCalendarAlt}>
-                <input
-                  className="br-input"
-                  type="date"
-                  max={new Date().toISOString().slice(0, 10)}
-                  value={certDraft.issueDate}
-                  onChange={setDraft("issueDate")}
-                />
-              </Field>
-            </label>
-            <label className="ca-date">
-              <span>Expiry date (if any)</span>
-              <Field icon={FaCalendarAlt}>
-                <input className="br-input" type="date" min={certDraft.issueDate || undefined} value={certDraft.expiryDate} onChange={setDraft("expiryDate")} />
-              </Field>
-            </label>
-          </div>
-          <Field icon={FaHashtag}>
-            <input className="br-input" placeholder="Certificate number (optional)" value={certDraft.number} onChange={setDraft("number")} />
-          </Field>
-          <FileDrop
-            file={certDraft.file}
-            onPick={(f) => {
-              const msg = checkFile(f);
-              if (msg) return setCertError(msg);
-              setCertError("");
-              setCertDraft((d) => ({ ...d, file: f }));
-            }}
-            onClear={() => setCertDraft((d) => ({ ...d, file: null }))}
-            label="Drop a copy of the certificate here, or click to choose"
-          />
-          {certError && <p className="ca-note ca-note-warn">{certError}</p>}
-          <div className="ca-cert-actions">
-            {(certs.length > 0 || existingCerts.length > 0) && (
-              <button
-                type="button"
-                className="br-btn-back"
-                onClick={() => {
-                  setCertDraft(EMPTY_CERT);
-                  setCertError("");
-                  setCertFormOpen(false);
-                }}
-              >
-                Cancel
-              </button>
-            )}
-            <button type="button" className="ca-add-btn" onClick={addCert}>
-              <FaPlus size={11} /> Add certificate
-            </button>
-          </div>
-        </div>
-      ) : (
-        <button type="button" className="ca-add-another" onClick={() => setCertFormOpen(true)}>
-          <FaPlus size={11} /> Add another certificate
-        </button>
-      )}
-    </motion.div>,
-
-    /* 5 — Review & Submit */
-    <motion.div key="s5" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }}>
       <div className="br-review-card">
         {[
           ["Company", companyName || "—"],
@@ -700,10 +501,12 @@ export default function ConsultantApply() {
           <span className="br-review-label">Insurance</span>
           <span className="br-review-value">{insuranceFile ? insuranceFile.name : existingInsurance ? "On file" : "—"}</span>
         </div>
-        <div className="br-review-row">
-          <span className="br-review-label">Certificates</span>
-          <span className="br-review-value ca-review-wrap">{[...existingCerts.map((c) => c.title), ...certs.map((c) => c.title)].filter(Boolean).join(", ") || "—"}</span>
-        </div>
+        {certifications && (
+          <div className="br-review-row">
+            <span className="br-review-label">Certifications</span>
+            <span className="br-review-value ca-review-wrap">{certifications}</span>
+          </div>
+        )}
       </div>
 
       <div className="br-agree" onClick={() => setAgreeTerms((v) => !v)}>
