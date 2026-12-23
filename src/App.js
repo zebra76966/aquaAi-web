@@ -39,6 +39,7 @@ import UserGuides from "./components/staticHome/UserGuides";
 import ContactSection from "./components/staticHome/ContactSection";
 import ContactPage from "./components/staticHome/ContactPage";
 import FaqsPage from "./components/staticHome/FaqsPage";
+import GuidesPage from "./components/staticHome/GuidesPage";
 import FeaturesPage from "./components/staticHome/FeaturesPage";
 import HowItWorksPage from "./components/staticHome/HowItWorksPage";
 import ProviderApplicationStatus from "./components/auth/ProviderApplicationStatus";
@@ -98,7 +99,7 @@ function ScrollToTop() {
 function AppContent() {
   const location = useLocation();
 
-  const navbarPatterns = [/^\/$/, /^\/faqs$/, /^\/features$/, /^\/pricing$/, /^\/how-it-works$/, /^\/about$/, /^\/contact$/, /^\/download$/, /^\/blog(\/.*)?$/];
+  const navbarPatterns = [/^\/$/, /^\/faqs$/, /^\/user-guides$/, /^\/features$/, /^\/pricing$/, /^\/how-it-works$/, /^\/about$/, /^\/contact$/, /^\/download$/, /^\/blog(\/.*)?$/];
 
   const showNavbar = navbarPatterns.some((regex) => regex.test(location.pathname));
 
@@ -110,6 +111,9 @@ function AppContent() {
         <Route path="/" element={<Home />} />
         <Route path="/download" element={<AppDownloadSection />} />
         <Route path="/faqs" element={<FaqsPage />} />
+        <Route path="/user-guides" element={<GuidesPage />} />
+        <Route path="/guides" element={<Navigate to="/user-guides" replace />} />
+        <Route path="/guide" element={<Navigate to="/user-guides" replace />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
@@ -152,6 +156,8 @@ function AppContent() {
         <Route path="/breeder/:breederId/payments/" element={<Navigate to="/provider-status" replace />} />
         <Route path="/consultant" element={<ConsultantApply />} />
         <Route path="/admin" element={<AdminDashboard />} />
+        {/* Unknown addresses go home instead of showing a blank page */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <FloatingNav />
